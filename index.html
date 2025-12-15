@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathura's Renewal Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #2E7D32; /* Deep Green */
+            --color-secondary: #81C784; /* Light Green */
+            --color-text: #333333;
+            --color-background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 50%, #FFFDE7 100%);
+            --color-card-bg: #FFFFFF;
+            --color-accent: #1976D2; /* Blue for Recity association */
+            --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--color-background);
+            min-height: 100vh;
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #43A047 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        header h1 {
+            color: #fff;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1em;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .association {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #666;
+            background: var(--color-card-bg);
+            border-radius: 16px;
+            margin: 0 15px 20px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .association img {
+            max-width: 120px;
+            margin-top: 10px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .association img:hover {
+            transform: scale(1.05);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 0 15px;
+        }
+
+        .step-card {
+            background-color: var(--color-card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .step-card h2 {
+            font-size: 1.1em;
+            color: var(--color-primary);
+            margin: 0 0 5px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .step-card h3 {
+            font-size: 0.95em;
+            color: #555;
+            margin: 0 0 15px 0;
+            font-weight: 400;
+        }
+
+        .step-card .image-placeholder {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background-color: #E8F5E9;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            font-style: italic;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover .image-placeholder {
+            transform: scale(1.02);
+        }
+
+        /* Specific Image Placeholders */
+        #image-d2d-collection { background-image: url('1.jpeg'); }
+        #image-tipping { background-image: url('2.jpeg'); }
+        #image-sorting { background-image: url('3.jpeg'); }
+        #image-assembly { background-image: url('4.jpeg'); }
+        #image-finished-product { background-image: url('5.jpeg'); }
+
+        .step-card p {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 0;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px 40px;
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 20px;
+        }
+
+        footer p {
+            margin: 0;
+            padding: 15px 20px;
+            background: var(--color-card-bg);
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: var(--shadow-light);
+        }
+
+        /* Tablet View */
+        @media (min-width: 600px) {
+            header {
+                padding: 50px 40px 30px;
+                border-radius: 0 0 40px 40px;
+            }
+
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+                padding: 0 20px;
+            }
+
+            .association {
+                margin: 0 20px 25px;
+            }
+        }
+
+        /* Desktop View */
+        @media (min-width: 992px) {
+            .container {
+                padding: 30px;
+            }
+
+            header {
+                padding: 60px 60px 40px;
+                border-radius: 0 0 50px 50px;
+                margin-bottom: 30px;
+            }
+
+            header h1 {
+                font-size: 2.6em;
+            }
+
+            header p {
+                font-size: 1.2em;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .association {
+                margin: 0 30px 30px;
+                padding: 25px;
+            }
+
+            .association img {
+                max-width: 150px;
+            }
+
+            .steps-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+                padding: 0 30px;
+            }
+
+            .step-card {
+                padding: 28px;
+            }
+
+            .step-card p {
+                font-size: 0.95em;
+            }
+        }
+
+        /* Large Desktop View */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1600px;
+            }
+
+            .steps-container {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 24px;
+            }
+
+            .step-card {
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                min-height: 480px;
+            }
+
+            .step-card h2 {
+                font-size: 1em;
+            }
+
+            .step-card h3 {
+                font-size: 0.85em;
+                min-height: 48px;
+            }
+
+            .step-card .image-placeholder {
+                flex-shrink: 0;
+            }
+
+            .step-card p {
+                font-size: 0.85em;
+                flex-grow: 1;
+            }
+        }
+
+        /* Extra Large Desktop View */
+        @media (min-width: 1600px) {
+            .container {
+                max-width: 1800px;
+            }
+
+            .steps-container {
+                gap: 30px;
+            }
+
+            .step-card {
+                padding: 24px;
+                min-height: 520px;
+            }
+
+            .step-card h2 {
+                font-size: 1.1em;
+            }
+
+            .step-card h3 {
+                font-size: 0.9em;
+            }
+
+            .step-card p {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TRACEABILITY JOURNEY: WASTE TO PRODUCT</h1>
+            <p>Following the lifecycle of recycled plastic products from Mathura Municipal Waste.</p>
+        </header>
+        
+        <div class="association">
+            In association with:<br>
+            <img src="recity.jpeg" alt="Recity Logo">
+        </div>
+        
+        <div class="steps-container">
+            <div class="step-card">
+                <span class="step-number">1</span>
+                <h2>SOURCE</h2>
+                <h3>Door-to-Door (D2D) Vehicle Collecting</h3>
+                <div class="image-placeholder" id="image-d2d-collection"></div>
+                <p>Waste is collected directly from sources via dedicated vehicles, ensuring segregated collection for better recycling outcomes.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">2</span>
+                <h2>TIPPING</h2>
+                <h3>MRF Truck Arriving to Facility</h3>
+                <div class="image-placeholder" id="image-tipping"></div>
+                <p>The collected municipal waste is delivered by the MRF truck to the processing center for the next stage.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">3</span>
+                <h2>SORTING</h2>
+                <h3>Flexible Packaging on Conveyor Belt</h3>
+                <div class="image-placeholder" id="image-sorting"></div>
+                <p>Waste is manually sorted on a conveyor belt to separate different materials for specific recycling pathways.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">4</span>
+                <h2>RECYCLER</h2>
+                <h3>Assembly at General Ganj Office</h3>
+                <div class="image-placeholder" id="image-assembly"></div>
+                <p>Processed material is converted into planks or components, assembled into functional products.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">5</span>
+                <h2>CONVERTER</h2>
+                <h3>Finished Product: Installed Benches</h3>
+                <div class="image-placeholder" id="image-finished-product"></div>
+                <p>Final recycled products demonstrate successful conversion of waste into durable, usable articles.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Traceability Project by Mathura Municipal Corporation.</p>
+        </footer>
+    </div>
+</body>
+</html>
